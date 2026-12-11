@@ -1,10 +1,10 @@
 :root {
-  --bg: #0d1117;
-  --bg-2: #161b22;
-  --bg-3: #21262d;
-  --border: #30363d;
+  --bg: #130c24;
+  --bg-2: #1d1535;
+  --bg-3: #2a1f4a;
+  --border: #3d2f66;
   --text: #e6edf3;
-  --muted: #8b949e;
+  --muted: #a49cc0;
   --green: #3fb950;
   --red: #f85149;
   --blue: #58a6ff;
@@ -90,7 +90,7 @@ textarea { resize: vertical; font-family: var(--mono); font-size: 0.9rem; }
   padding: 0.55rem 1rem; border-radius: 6px; border: 1px solid var(--border);
   background: var(--bg-3); color: var(--text); transition: background 0.15s, transform 0.05s;
 }
-.btn:hover:not(:disabled) { background: #30363d; }
+.btn:hover:not(:disabled) { background: #3d2f66; }
 .btn:active:not(:disabled) { transform: translateY(1px); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn.primary { background: #238636; border-color: #2ea043; color: #fff; }
@@ -116,7 +116,7 @@ textarea { resize: vertical; font-family: var(--mono); font-size: 0.9rem; }
 /* ---------- display (projector) ---------- */
 .display {
   min-height: 100vh; padding: 3vh 4vw; position: relative; overflow: hidden;
-  background: radial-gradient(ellipse at top, #161b22 0%, var(--bg) 70%);
+  background: radial-gradient(ellipse at top, #2b1a52 0%, var(--bg) 70%);
   display: flex; flex-direction: column;
 }
 .display-corner { position: absolute; top: 2vh; left: 2vw; font-size: 1rem; }
@@ -295,3 +295,9 @@ textarea { resize: vertical; font-family: var(--mono); font-size: 0.9rem; }
 .fooled-answer.ai { color: var(--ai); }
 .gutter { flex-shrink: 0; }
 .fooled .item { text-align: left; }
+
+/* Host countdown (restored: it was trimmed with Pictionary's play-page styles) */
+.timer { font-family: var(--mono); font-size: 2.6rem; font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; }
+.timer.urgent { color: var(--red); animation: pulse 1s infinite; }
+.timer.small-timer { font-size: 1.6rem; }
+.timer.paused { color: var(--blue); animation: none; }
