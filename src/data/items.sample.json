@@ -1,0 +1,54 @@
+{
+  "type": "human-or-ai-items",
+  "version": 1,
+  "items": [
+    {
+      "type": "commit",
+      "text": "fix(media): keep the upload queue going when one file fails, and show which file was skipped",
+      "answer": "ai",
+      "author": ""
+    },
+    {
+      "type": "commit",
+      "text": "feat(page-builder): warn before publishing a page that still has empty required cards",
+      "answer": "ai",
+      "author": ""
+    },
+    {
+      "type": "commit",
+      "text": "refactor(video): one shared helper builds every embed URL, so Dailymotion and YouTube stay in sync",
+      "answer": "ai",
+      "author": ""
+    },
+    {
+      "type": "commit",
+      "text": "fix(page-builder): Preview follows unsaved edits instead of the last saved version",
+      "answer": "ai",
+      "author": ""
+    },
+    {
+      "type": "comment",
+      "text": "// Debounce the search by 300ms so typing a long query doesn't fire a request on every keystroke.",
+      "answer": "ai",
+      "author": ""
+    },
+    {
+      "type": "comment",
+      "text": "// Intentionally not awaited — the audit log is best-effort and must never block the save.",
+      "answer": "ai",
+      "author": ""
+    },
+    {
+      "type": "comment",
+      "text": "// Fall back to the placeholder thumbnail when the CDN returns a 404, instead of showing a broken image.",
+      "answer": "ai",
+      "author": ""
+    },
+    {
+      "type": "comment",
+      "text": "// Keep focus on the input after removing a tag, so keyboard users can keep typing without reaching for the mouse.",
+      "answer": "ai",
+      "author": ""
+    }
+  ]
+}

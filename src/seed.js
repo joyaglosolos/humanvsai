@@ -1,19 +1,19 @@
-// AI-written lines that ship with the app (written by Claude for this game).
-// The real human lines are added in Setup on the presentation laptop, so they
-// never end up in the repo. Some of these are deliberately human-sounding.
-export const AI_SEED = [
-  { type: 'commit', text: 'fix: stop the carousel from autoplaying when the tab is hidden' },
-  { type: 'commit', text: 'chore: bump deps, pray nothing breaks' },
-  { type: 'commit', text: 'refactor(media): extract upload validation into its own hook' },
-  { type: 'comment', text: "// TODO: this works but I don't love it. revisit after the GNO launch" },
-  { type: 'comment', text: '// Normalize the slug before lookup so legacy URLs with trailing slashes still resolve.' },
-  { type: 'comment', text: '/* If you are reading this, the cache is probably the problem. It is always the cache. */' },
-  {
-    type: 'spec',
-    text: 'The editor shall display a warning when the user attempts to publish an article without a featured image.',
-  },
-  {
-    type: 'spec',
-    text: "As a content producer, I want scheduled posts to show their publish time in Manila time so that I don't have to convert from UTC.",
-  },
-].map((item, i) => ({ id: `ai-seed-${i + 1}`, answer: 'ai', author: '', ...item }));
+// The built-in list, loaded on a browser's first visit and by "Reset to
+// built-in list" in Setup.
+//
+// src/data/items.json holds the real team list. It is NOT committed (see
+// .gitignore): it stays on the host's machine. When it's missing (a fresh
+// clone, or a Netlify build from git), the app falls back to
+// src/data/items.sample.json, which only has AI-written sample lines.
+const real = import.meta.glob('./data/items.json', { eager: true, import: 'default' });
+import sample from './data/items.sample.json';
+
+const data = real['./data/items.json'] ?? sample;
+
+export const USING_SAMPLE = !real['./data/items.json'];
+
+export const BUILTIN_ITEMS = data.items.map((item, i) => ({
+  id: `builtin-${i + 1}`,
+  author: '',
+  ...item,
+}));

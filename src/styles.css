@@ -226,11 +226,6 @@ textarea { resize: vertical; font-family: var(--mono); font-size: 0.9rem; }
 .code { display: flex; gap: 1rem; }
 .gutter { color: #484f58; user-select: none; }
 .code-comment { color: #8b949e; font-style: italic; }
-.spec-text { font-family: Georgia, 'Times New Roman', serif; font-size: 1.25rem; }
-.item-spec { background: #f6f1e7; border-color: #e3d8c3; }
-.item-spec .item-bar { background: #ebe2d1; border-color: #e3d8c3; }
-.item-spec .item-kind { color: #6b5d45; }
-.item-spec .spec-text { color: #2b2418; }
 
 .item.big { width: min(92vw, 1500px); margin: 0 auto; border-radius: 18px; }
 .item.big .item-bar { padding: 1vh 1.4vw; }

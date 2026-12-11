@@ -1,6 +1,6 @@
 # Human or AI?
 
-Ice breaker game 2 for the 2026 Devs Year-End Review. A commit message, code comment or spec line
+Ice breaker game 2 for the 2026 Devs Year-End Review. A commit message or code comment
 appears on the projector. The room votes with a show of hands: did a dev write it, or an AI?
 
 ## Run it
@@ -15,23 +15,27 @@ npm run build      # outputs dist/
 
 | Route      | Where          | What                                                              |
 | ---------- | -------------- | ----------------------------------------------------------------- |
-| `/setup`   | Laptop (hosts) | Lines (text, type, answer, optional author), order, shuffle, timer, export & import |
+| `/setup`   | Laptop (hosts) | Lines (text, type, answer, optional author), timer, export & import |
 | `/host`    | Laptop screen  | Start → hand counts → Reveal → Next → results                     |
 | `/display` | Projector      | The line, countdown, live vote bar, HUMAN / AI stamp, final results |
 
 ## The lines
 
-- **AI lines are built in** (`src/seed.js`), so the app is ready out of the box.
-- **Human lines are added in Setup** on the presentation laptop, one per line:
+- **The built-in list is `src/data/items.json`** (same format as Export), loaded on a browser's first
+  visit and by **Reset to built-in list** in Setup. It holds the real team lines, so it is **not committed**
+  (`.gitignore`). Without it (a fresh clone, or a Netlify build from git) the app falls back to
+  `src/data/items.sample.json`, which only has AI-written sample lines. In that case, import the real
+  list in Setup on the presentation laptop, or build locally with `items.json` present and drag `dist/`
+  to Netlify.
+- **More lines can be added in Setup**, one per line:
 
   ```
   commit: fix: handle null user on login redirect | Joy, GNO
   comment: // don't touch this, it works and nobody knows why
-  spec: The system shall auto-save drafts every 30 seconds.
   ```
 
-  The `| author` part is optional and only shown on the reveal. Human lines live in that browser's
-  localStorage and are **not** in this repo; use Export / Import to move them between browsers.
+  The `| author` part is optional and only shown on the reveal. Lines added in Setup live in that
+  browser's localStorage; use Export / Import to move them between browsers.
 
 ## Host controls
 
@@ -44,7 +48,7 @@ npm run build      # outputs dist/
 
 ## On the day
 
-1. Open the deployed site on the presentation laptop, add or import the human lines, then **🔀 Shuffle**.
+1. Open the deployed site on the presentation laptop, add or import the lines. Every **Start the game** shuffles them into a new random order.
 2. Set the laptop display to **Extend** (Win + P), not Duplicate.
 3. Click **Open display ↗**, drag it to the projector, press **F11**.
 4. Run the game from `/host`. Sounds play from the laptop.

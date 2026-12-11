@@ -10,11 +10,9 @@ import {
   exportItems,
   formatTime,
   importItems,
-  moveItem,
   parseLines,
-  restoreAiSamples,
+  resetToBuiltIn,
   setItemSeconds,
-  shuffleItems,
   updateItem,
   useGame,
 } from '../store.js';
@@ -131,8 +129,6 @@ function ItemRow({ item, index, count }) {
         <div className="item-text mono">{item.text}</div>
       </div>
       <div className="row tight">
-        <button className="btn small ghost" title="Move up" disabled={index === 0} onClick={() => moveItem(item.id, -1)}>↑</button>
-        <button className="btn small ghost" title="Move down" disabled={index === count - 1} onClick={() => moveItem(item.id, 1)}>↓</button>
         <button
           className="btn small ghost"
           onClick={() => {
@@ -180,8 +176,8 @@ export default function Setup() {
       <p className="muted mono">$ vim lines.txt</p>
       <h1>Setup: the lines</h1>
       <p className="muted">
-        The AI lines come built in. Add the team's real lines here. They are saved in this browser only, so use
-        Export / Import to move them to the presentation laptop. <b>Players shouldn't open this page.</b>
+        The built-in list loads on the first visit. Changes here are saved in this browser only, so use Export /
+        Import to move them to another browser, or Reset to built-in list to start over. <b>Players shouldn't open this page.</b>
       </p>
       {game.status !== 'lobby' && (
         <p className="small warn-text">⚠ A game is in progress. Changing the order now changes what comes next.</p>
@@ -200,8 +196,7 @@ export default function Setup() {
               placeholder={
                 'One per line: type: text | author (optional)\n' +
                 'commit: fix: handle null user on login redirect | Joy, GNO\n' +
-                "comment: // don't touch this, it works and nobody knows why\n" +
-                'spec: The system shall auto-save drafts every 30 seconds.'
+                "comment: // don't touch this, it works and nobody knows why"
               }
               value={bulk}
               onChange={(e) => setBulk(e.target.value)}
@@ -239,11 +234,15 @@ export default function Setup() {
         <section className="card">
           <div className="row spread">
             <h2>
-              Play order <span className="muted">({items.length}: {humans} human · {items.length - humans} AI)</span>
+              Lines <span className="muted">({items.length}: {humans} human · {items.length - humans} AI)</span>
             </h2>
             <div className="row tight">
-              <button className="btn small" onClick={shuffleItems} disabled={items.length < 2}>🔀 Shuffle</button>
-              <button className="btn small ghost" onClick={restoreAiSamples}>Restore AI lines</button>
+              <button
+                className="btn small ghost"
+                onClick={() => confirm('Replace every line with the built-in list?') && resetToBuiltIn()}
+              >
+                Reset to built-in list
+              </button>
               <button
                 className="btn small danger"
                 disabled={!items.length}
@@ -253,6 +252,7 @@ export default function Setup() {
               </button>
             </div>
           </div>
+          <p className="muted small">🔀 Played in a random order: every Start the game shuffles them again.</p>
           {humans === 0 && items.length > 0 && (
             <p className="small warn-text">⚠ No human lines yet. Add the team's real lines on the left.</p>
           )}

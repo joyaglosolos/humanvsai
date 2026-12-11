@@ -13,7 +13,7 @@ export default function Home() {
         <span className="gold">Human</span> or <span className="blue">AI</span>?
       </h1>
       <p className="lead">
-        A line appears on the screen: a commit message, a code comment or a spec line. Did a dev on the team write
+        A line appears on the screen: a commit message or a code comment. Did a dev on the team write
         it, or an AI? Hands up, then reveal.
       </p>
 

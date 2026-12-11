@@ -1,13 +1,13 @@
 // Game state lives in localStorage so the Host window (laptop) and the Display
 // window (projector) stay in sync, the same way as Emoji Pictionary.
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { AI_SEED } from './seed.js';
+import { BUILTIN_ITEMS } from './seed.js';
 
 const KEY = 'human-or-ai:v1';
 const LOCAL_EVENT = 'human-or-ai:change';
 
-export const TYPES = ['commit', 'comment', 'spec'];
-export const TYPE_LABEL = { commit: 'Commit message', comment: 'Code comment', spec: 'Spec line' };
+export const TYPES = ['commit', 'comment'];
+export const TYPE_LABEL = { commit: 'Commit message', comment: 'Code comment' };
 export const DEFAULT_ITEM_SECONDS = 30;
 export const MIN_ITEM_SECONDS = 5;
 export const MAX_ITEM_SECONDS = 300;
@@ -33,7 +33,7 @@ const EMPTY_GAME = {
   results: {},
 };
 
-const DEFAULT_STATE = { items: AI_SEED, settings: { itemSeconds: DEFAULT_ITEM_SECONDS }, game: EMPTY_GAME };
+const DEFAULT_STATE = { items: BUILTIN_ITEMS, settings: { itemSeconds: DEFAULT_ITEM_SECONDS }, game: EMPTY_GAME };
 
 let cachedRaw;
 let cachedState = DEFAULT_STATE;
@@ -53,8 +53,13 @@ function read() {
   try {
     const parsed = raw ? JSON.parse(raw) : {};
     cachedState = {
-      // First visit: start with the built-in AI lines.
-      items: Array.isArray(parsed.items) ? parsed.items.map(cleanItem).filter((i) => i.text) : AI_SEED,
+      // First visit: start with the built-in list.
+      items: Array.isArray(parsed.items)
+        ? parsed.items
+            .filter((i) => !(i.type === 'spec' && String(i.id).startsWith('ai-seed-'))) // retired built-in spec lines
+            .map(cleanItem)
+            .filter((i) => i.text)
+        : BUILTIN_ITEMS,
       settings: { itemSeconds: clampSeconds(parsed.settings?.itemSeconds ?? DEFAULT_ITEM_SECONDS) },
       game: {
         ...EMPTY_GAME,
@@ -152,7 +157,7 @@ export function parseLines(text, answer, defaultType = 'comment') {
     .filter(Boolean)
     .map((line) => {
       let type = defaultType;
-      const m = line.match(/^(commit|comment|spec)\s*:\s*(.*)$/i);
+      const m = line.match(/^(commit|comment)\s*:\s*(.*)$/i);
       if (m) {
         type = m[1].toLowerCase();
         line = m[2];
@@ -190,38 +195,22 @@ export function deleteItem(id) {
   update((s) => ({ ...s, items: s.items.filter((i) => i.id !== id) }));
 }
 
-export function moveItem(id, dir) {
-  update((s) => {
-    const items = [...s.items];
-    const i = items.findIndex((x) => x.id === id);
-    const j = i + dir;
-    if (i < 0 || j < 0 || j >= items.length) return s;
+function shuffled(list) {
+  const items = [...list];
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
     [items[i], items[j]] = [items[j], items[i]];
-    return { ...s, items };
-  });
-}
-
-export function shuffleItems() {
-  update((s) => {
-    const items = [...s.items];
-    for (let i = items.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [items[i], items[j]] = [items[j], items[i]];
-    }
-    return { ...s, items };
-  });
+  }
+  return items;
 }
 
 export function clearItems() {
   update((s) => ({ ...s, items: [], game: EMPTY_GAME }));
 }
 
-/** Re-adds any built-in AI lines that were deleted. */
-export function restoreAiSamples() {
-  update((s) => {
-    const have = new Set(s.items.map((i) => i.text.toLowerCase()));
-    return { ...s, items: [...s.items, ...AI_SEED.filter((x) => !have.has(x.text.toLowerCase()))] };
-  });
+/** Replace every line with the built-in list (src/data/items.json) and reset the game. */
+export function resetToBuiltIn() {
+  update((s) => ({ ...s, items: BUILTIN_ITEMS, game: EMPTY_GAME }));
 }
 
 export function exportItems() {
@@ -269,8 +258,13 @@ const showItem = (s, index) => ({
   votes: { human: 0, ai: 0 },
 });
 
+/** Every new game plays the lines in a fresh random order. */
 export function startGame() {
-  update((s) => (s.items.length ? { ...s, game: { ...showItem(s, 0), results: {} } } : s));
+  update((s) => {
+    if (!s.items.length) return s;
+    const next = { ...s, items: shuffled(s.items) };
+    return { ...next, game: { ...showItem(next, 0), results: {} } };
+  });
 }
 
 export function nextItem() {

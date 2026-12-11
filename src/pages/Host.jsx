@@ -52,7 +52,7 @@ function Lobby({ items }) {
     <section className="card center">
       <h2>{items.length} lines ready</h2>
       <p className="muted">
-        {humans} human · {items.length - humans} AI, in the order set in <Link to="/setup">Setup</Link>.
+        {humans} human · {items.length - humans} AI from <Link to="/setup">Setup</Link>, shuffled into a random order when you start.
       </p>
       {humans === 0 && <p className="small warn-text">⚠ No human lines yet. Add them in Setup first.</p>}
       <button className="btn primary big" disabled={!items.length} onClick={startGame}>▶ Start the game</button>
